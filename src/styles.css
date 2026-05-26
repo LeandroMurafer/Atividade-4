@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Design System Remodelado — Modo Escuro Laranja Vibrante
+   ========================================================================== */
+
+:root {
+  /* Paleta de Cores Dark Mode & Laranja */
+  --cor-primaria: #f97316;        /* Laranja vibrante */
+  --cor-primaria-hover: #ea580c;  /* Laranja um pouco mais escuro */
+  --cor-primaria-clara: rgba(249, 115, 22, 0.15); /* Fundo translúcido para links */
+  --cor-perigo: #ef4444;          
+  --cor-perigo-hover: #dc2626;
+  --cor-sucesso: #10b981;         
+  --cor-sucesso-hover: #059669;
+  
+  /* Tons Escuros para Fundo e Texto */
+  --cor-texto: #f9fafb;           /* Branco gelo para leitura suave */
+  --cor-texto-claro: #9ca3af;     /* Cinza médio para textos secundários */
+  --cor-fundo: #111827;           /* Fundo principal bem escuro (Quase preto) */
+  --cor-fundo-card: #1f2937;      /* Fundo dos painéis/cards (Cinza chumbo) */
+  --cor-borda: #374151;           /* Bordas sutis */
+  
+  /* Formas, Espaçamentos e Efeitos */
+  --raio: 16px;                   /* Bordas ainda mais arredondadas e modernas */
+  --sombra-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --sombra-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --sombra-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Redefinição Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tipografia */
+h1, h2, h3, h4 {
+  color: var(--cor-texto);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--cor-primaria); }
+
+/* Links */
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transicao);
+}
+
+a:hover {
+  color: var(--cor-primaria-hover);
+}
+
+/* ==========================================================================
+   Componentes Globais
+   ========================================================================== */
+
+/* Botões */
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transicao);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-primario {
+  background: var(--cor-primaria);
+  color: #fff;
+  box-shadow: var(--sombra-sm);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--cor-primaria-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background: var(--cor-borda);
+  color: #fff;
+}
+
+/* Elementos de Formulário */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo);
+  width: 100%;
+  transition: var(--transicao);
+  color: var(--cor-texto);
+}
+
+input::placeholder {
+  color: var(--cor-texto-claro);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px var(--cor-primaria-clara);
+}
+
+/* Cards */
+.card {
+  background: var(--cor-fundo-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-md);
+  transition: var(--transicao);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-lg);
+  border-color: var(--cor-primaria);
+  transform: translateY(-4px);
+}
+
+.card p {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+/* ==========================================================================
+   Estrutura de Layout (Dashboard Escolar)
+   ========================================================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 280px;
+  background: var(--cor-fundo-card);
+  border-right: 1px solid var(--cor-borda);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.app-sidebar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  letter-spacing: -0.05em;
+}
+
+.app-sidebar-brand span {
+  color: var(--cor-texto);
+}
+
+.app-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.app-sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  color: var(--cor-texto-claro);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transicao);
+}
+
+.app-sidebar-link:hover,
+.app-sidebar-link.ativo {
+  color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+.app-main {
+  flex: 1;
+  padding: 2.5rem;
+  background-color: var(--cor-fundo);
+  overflow-y: auto;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.app-header-subtitle {
+  color: var(--cor-texto-claro);
+  font-size: 0.95rem;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.acoes-rapidas {
+  display: flex;
+  gap: 1rem;
+}
